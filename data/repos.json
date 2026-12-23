@@ -1,6 +1,20 @@
 {
-  "fetched": "2026-12-23T06:21:33.043Z",
+  "fetched": "2026-12-23T07:54:22.846Z",
   "repos": [
+    {
+      "name": "heyimteee.github.io",
+      "description": "Personal site and portfolio of teee (@heyimteee): projects ranked from flagship to everyday, plus writing.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "homepage": "https://heyimteee.github.io",
+      "url": "https://github.com/heyimteee/heyimteee.github.io",
+      "topics": [],
+      "size": 465,
+      "created": "2026-12-23T06:24:21Z",
+      "pushed": "2026-12-23T07:27:48Z",
+      "archived": false
+    },
     {
       "name": "glance",
       "description": "Free, open-source notch app for macOS: a lightweight, Dynamic Island-style notch utility for now playing (Apple Music, Spotify), calendar, a file Shelf and AirDrop. 15.9 MB of memory at idle, 4–11× less than other notch apps. Native Rust + Metal. A Boring Notch alternative.",
@@ -31,7 +45,7 @@
         "rust",
         "spotify"
       ],
-      "size": 9553,
+      "size": 9577,
       "created": "2026-11-23T13:07:29Z",
       "pushed": "2026-12-23T05:59:46Z",
       "archived": false,
@@ -50,7 +64,7 @@
       "homepage": null,
       "url": "https://github.com/heyimteee/heyimteee",
       "topics": [],
-      "size": 3801,
+      "size": 3800,
       "created": "2025-05-08T12:21:48Z",
       "pushed": "2026-12-23T05:28:42Z",
       "archived": false
@@ -713,6 +727,25 @@
       "created": "2024-05-09T14:12:42Z",
       "pushed": "2024-05-11T11:35:14Z",
       "archived": false
+    },
+    {
+      "name": "vera-app",
+      "description": "Application for Automating Quotation",
+      "language": "Go",
+      "stars": 1,
+      "forks": 0,
+      "homepage": null,
+      "url": "https://github.com/arcon-external/vera-app",
+      "topics": [],
+      "size": 7322,
+      "created": "2026-03-05T05:50:07Z",
+      "pushed": "2026-12-14T14:12:02Z",
+      "archived": false,
+      "release": {
+        "tag": "v0.23.0",
+        "date": "2026-11-21T12:50:40Z",
+        "url": "https://github.com/arcon-external/vera-app/releases/tag/v0.23.0"
+      }
     }
   ],
   "npm": {

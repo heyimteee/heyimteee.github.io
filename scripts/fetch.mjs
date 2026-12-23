@@ -20,6 +20,11 @@ for (let page = 1; ; page++) {
   if (batch.length < 100) break;
 }
 
+// Repos that live outside the profile (for example in an organisation) but are still mine.
+for (const full of cfg.external || []) {
+  try { repos.push(await gh(`/repos/${full}`)); } catch (e) { console.warn(`skip ${full}: ${e.message}`); }
+}
+
 const out = [];
 for (const r of repos) {
   if (r.fork || r.private || r.archived && !cfg.projects[r.name]) continue;
@@ -38,7 +43,7 @@ for (const r of repos) {
     archived: r.archived,
   };
   if (cfg.projects[r.name]?.releases) {
-    try { const rel = await gh(`/repos/${user}/${r.name}/releases/latest`); item.release = { tag: rel.tag_name, date: rel.published_at, url: rel.html_url }; } catch {}
+    try { const rel = await gh(`/repos/${r.full_name}/releases/latest`); item.release = { tag: rel.tag_name, date: rel.published_at, url: rel.html_url }; } catch {}
   }
   out.push(item);
 }

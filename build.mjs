@@ -184,6 +184,42 @@ ${[["Bare", 0, "#7f7a71"], ["Twin", 1, "#b4aea4"], ["Shadow", 2, "#ff5a36"]].map
 <rect x="290" y="226" width="160" height="44" rx="14" fill="#f4f1ea"/><text x="370" y="253" text-anchor="middle" font-size="13" font-weight="700" fill="#0b0b0c">Desktop untouched</text>
 </svg>`;
 
+const illusVera = (() => {
+  // fictional quote; the real app holds a company's data
+  const qr = [];
+  const cell = 5, ox = 38, oy = 226;
+  for (let y = 0; y < 9; y++) for (let x = 0; x < 9; x++) {
+    const finder = (x < 3 && y < 3) || (x > 5 && y < 3) || (x < 3 && y > 5);
+    const on = finder ? !(x % 6 === 1 && y % 6 === 1) : ((x * 7 + y * 13 + x * y) % 5) < 2;
+    if (on) qr.push(`<rect x="${ox + x * cell}" y="${oy + y * cell}" width="${cell - 0.6}" height="${cell - 0.6}" rx="0.8"/>`);
+  }
+  const items = [["Steel bracket ×40", "18,400,000"], ["Installation, 2 days", "9,600,000"], ["Freight and handling", "2,250,000"]];
+  const bars = [44, 58, 51, 66, 72, 61, 78, 70], gh = [6, 7];
+  return `<svg class="illus" viewBox="0 0 460 300" aria-hidden="true" font-family="Inter, sans-serif">
+<rect x="20" y="16" width="262" height="268" rx="14" fill="#f4f1ea"/>
+<g fill="#0b0b0c">
+<text x="38" y="44" font-size="10" letter-spacing="1.6" fill="#7f7a71" font-weight="600">QUOTATION</text>
+<text x="38" y="63" font-size="16" font-weight="700">Q-2026-0142</text>
+<rect x="246" y="34" width="18" height="18" rx="5" fill="#ff5a36"/>
+<text x="38" y="84" font-size="11" fill="#7f7a71">To Northwind Supplies · valid 30 days</text>
+<path d="M38 96H264" stroke="#0b0b0c" stroke-opacity=".12"/>
+${items.map(([t, v], i) => `<text x="38" y="${116 + i * 22}" font-size="12">${t}</text><text x="264" y="${116 + i * 22}" font-size="12" text-anchor="end" font-variant-numeric="tabular-nums">${v}</text>`).join("")}
+<path d="M38 172H264" stroke="#0b0b0c" stroke-opacity=".12"/>
+<text x="38" y="190" font-size="11.5" fill="#7f7a71">Tax 11%</text><text x="264" y="190" font-size="11.5" text-anchor="end" fill="#7f7a71">3,327,500</text>
+<text x="38" y="211" font-size="13" font-weight="700">Total</text><text x="264" y="211" font-size="13" font-weight="700" text-anchor="end">IDR 33,577,500</text>
+<g fill="#0b0b0c">${qr.join("")}</g>
+<text x="90" y="244" font-size="11" font-weight="700">Signed</text>
+<text x="90" y="259" font-size="10.5" fill="#7f7a71">Ed25519 · scan to verify</text>
+</g>
+<rect x="300" y="38" width="146" height="160" rx="14" fill="#1a1a1d" stroke="rgba(244,241,234,.1)"/>
+<text x="316" y="62" font-size="11.5" font-weight="600" fill="#f4f1ea">Margin by month</text>
+<text x="316" y="78" font-size="10" fill="#7f7a71">projected, never counted</text>
+${bars.map((h, i) => { const x = 316 + i * 15, y = 182 - h; return gh.includes(i) ? `<rect x="${x}" y="${y}" width="10" height="${h}" rx="3" fill="none" stroke="#ff5a36" stroke-opacity=".75" stroke-dasharray="3 3"/>` : `<rect x="${x}" y="${y}" width="10" height="${h}" rx="3" fill="#b4aea4"/>`; }).join("")}
+<rect x="300" y="214" width="146" height="40" rx="13" fill="none" stroke="rgba(143,209,158,.45)"/>
+<text x="373" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#8fd19e">✓ Signature valid</text>
+</svg>`;
+})();
+
 /* ---------------- home ---------------- */
 function featuredCard(p, i) {
   const href = p.homepage || p.url;
@@ -192,7 +228,7 @@ function featuredCard(p, i) {
   const rel = p.release ? `<span class="chip">${esc(p.release.tag)}</span>` : "";
   const media = p.image
     ? `<img class="shot" src="/${p.image}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" width="1400" height="${p.name === "glance" ? 411 : 800}">`
-    : p.name === "clark" ? illusClark : p.name === "stage" ? illusStage : "";
+    : p.name === "clark" ? illusClark : p.name === "stage" ? illusStage : p.name === "vera-app" ? illusVera : "";
   return `<article class="proj rv" data-cursor="${p.homepage ? "visit" : "source"}">
   <div class="media"><div class="art">${cover(p.name, lc(p.language), 800, 520, "#101012")}</div>${media}</div>
   <div class="info">
