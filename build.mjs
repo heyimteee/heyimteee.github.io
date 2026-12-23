@@ -3,6 +3,7 @@
 import { readFile, writeFile, mkdir, readdir, cp, rm } from "node:fs/promises";
 import { marked } from "marked";
 import { cover } from "./assets/cover.mjs";
+import { createViz } from "./assets/viz.mjs";
 
 const root = new URL(".", import.meta.url);
 const read = async (p) => readFile(new URL(p, root), "utf8");
@@ -84,7 +85,9 @@ function frontMatter(src) {
   return [meta, src.slice(m[0].length)];
 }
 const slugify = (s) => s.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
+const viz = createViz((t) => marked.parseInline(t));
 marked.use({ gfm: true, renderer: {
+  code({ text, lang }) { if (viz.has(lang)) return viz.render(lang, text); return `<pre><code${lang ? ` class="language-${esc(lang)}"` : ""}>${esc(text)}</code></pre>\n`; },
   heading({ tokens, depth }) { const text = this.parser.parseInline(tokens); const id = slugify(text); return depth === 1 ? `<h2 id="${id}">${text}</h2>` : `<h${depth} id="${id}">${text}<a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${depth}>`; },
   link({ href, title, tokens }) { const text = this.parser.parseInline(tokens); const ext = /^https?:/.test(href) && !href.startsWith(SITE); return `<a href="${esc(href)}"${title ? ` title="${esc(title)}"` : ""}${ext ? ' rel="noopener"' : ""}>${text}</a>`; },
   image({ href, title, text }) { return `<img src="${esc(href)}" alt="${esc(text)}" loading="lazy" decoding="async"${title ? ` title="${esc(title)}"` : ""}>`; },
@@ -96,12 +99,12 @@ for (const f of (await readdir(new URL("writing/", root))).filter((f) => f.endsW
   const date = meta.date || f.slice(0, 10);
   const slug = meta.slug || f.replace(/\.md$/, "").replace(/^\d{4}-\d{2}-\d{2}-/, "");
   const words = body.replace(/```[\s\S]*?```/g, "").split(/\s+/).filter(Boolean).length;
-  posts.push({ ...meta, date, slug, html: marked.parse(body), minutes: Math.max(1, Math.round(words / 220)), url: `/writing/${slug}/` });
+  posts.push({ ...meta, date, slug, html: (viz.reset(), marked.parse(body)), minutes: Math.max(1, Math.round(words / 220)), url: `/writing/${slug}/` });
 }
 posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 
 /* ---------------- layout ---------------- */
-function layout({ title, description, path, body, jsonld, nav = "", ogType = "website", extraHead = "", script = true }) {
+function layout({ title, description, path, body, jsonld, nav = "", ogType = "website", extraHead = "", script = true, image = "/assets/img/og.png" }) {
   const url = SITE + path;
   return `<!doctype html>
 <html lang="${cfg.site.locale}">
@@ -119,7 +122,7 @@ ${cfg.site.googleVerification && path === "/" ? `<meta name="google-site-verific
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/assets/img/og.png">
+<meta property="og:image" content="${SITE}${image}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@${esc(cfg.profile.handle)}">
@@ -316,8 +319,8 @@ const writingIndex = layout({
 const articlePages = posts.map((p, i) => {
   const newer = posts[i - 1], older = posts[i + 1];
   return [p, layout({
-    title: `${p.title} · ${cfg.site.name}`, description: p.summary || p.title, path: p.url, nav: "writing", ogType: "article",
-    jsonld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary || "", datePublished: iso(p.date), ...(p.updated ? { dateModified: iso(p.updated) } : {}), author: { "@type": "Person", name: cfg.profile.name, url: SITE + "/" }, mainEntityOfPage: SITE + p.url, publisher: { "@id": SITE + "/#person" } },
+    title: `${p.title} · ${cfg.site.name}`, description: p.summary || p.title, path: p.url, nav: "writing", ogType: "article", ...(p.image ? { image: p.image } : {}),
+    jsonld: { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary || "", ...(p.image ? { image: SITE + p.image } : {}), datePublished: iso(p.date), ...(p.updated ? { dateModified: iso(p.updated) } : {}), author: { "@type": "Person", name: cfg.profile.name, url: SITE + "/" }, mainEntityOfPage: SITE + p.url, publisher: { "@id": SITE + "/#person" } },
     body: `<div class="progress" aria-hidden="true"></div>
 <article class="article">
   <a class="back" href="/writing/">${I.left} All writing</a>

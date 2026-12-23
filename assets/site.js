@@ -11,8 +11,9 @@
   /* scroll reveals + count-ups */
   const countUp = (el) => {
     const end = +el.dataset.count; if (RM || !end) return;
-    const t0 = performance.now(), d = 1400, fmt = new Intl.NumberFormat("en");
-    const step = (t) => { const p = Math.min(1, (t - t0) / d); el.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - p, 4)))); if (p < 1) requestAnimationFrame(step); };
+    const dec = (el.dataset.count.split(".")[1] || "").length, k = 10 ** dec;
+    const t0 = performance.now(), d = 1400, fmt = new Intl.NumberFormat("en", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    const step = (t) => { const p = Math.min(1, (t - t0) / d); el.textContent = fmt.format(Math.round(end * k * (1 - Math.pow(1 - p, 4))) / k); if (p < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -20,6 +21,20 @@
     $$("[data-count]", e.target).forEach(countUp);
   }), { rootMargin: "0px 0px -6% 0px", threshold: 0.1 });
   $$(".rv").forEach((el) => io.observe(el));
+
+  /* article unit grids: point at a legend entry to see just that much */
+  $$(".viz-scale").forEach((fig) => {
+    const sq = $$(".grid i", fig), btns = $$(".scale-legend button", fig);
+    new MutationObserver(() => fig.classList.contains("in") && setTimeout(() => fig.classList.add("done"), 1700)).observe(fig, { attributes: true, attributeFilter: ["class"] });
+    let locked = -1;
+    const show = (k) => { sq.forEach((i) => i.classList.toggle("off", k >= 0 && +i.dataset.t > k)); btns.forEach((b, j) => b.classList.toggle("on", j === k)); };
+    btns.forEach((b, k) => {
+      b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") show(k); });
+      b.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") show(locked); });
+      b.addEventListener("focus", () => show(k)); b.addEventListener("blur", () => show(locked));
+      b.addEventListener("click", () => { locked = locked === k ? -1 : k; show(locked); });
+    });
+  });
 
   /* toast */
   let toastEl, toastT;
