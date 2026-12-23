@@ -323,6 +323,32 @@ footer nav a:hover { color: var(--ink); }
   .me { order: -1; width: min(260px, 70vw); margin-left: -6%; }
 }
 
+/* ---------- cursors & selection ----------
+   The interface is not selectable; reading text is. Selectable text gets the I-beam, everything else the arrow. */
+body { cursor: default; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.prose, .article header h1, .article .sum, .sel { -webkit-user-select: text; user-select: text; cursor: text; -webkit-touch-callout: default; }
+.prose a, .prose a * { cursor: pointer; }
+.prose img { cursor: default; }
+#email { -webkit-user-select: all; user-select: all; }
+@media (hover: hover) and (pointer: fine) {
+  .markbox { cursor: grab; }
+  .markbox.grab, .markbox.grab * { cursor: grabbing; }
+}
+.cursor { position: fixed; left: 0; top: 0; z-index: 80; width: 38px; height: 38px; margin: -19px 0 0 -19px; pointer-events: none; opacity: 0; transform: translate3d(var(--x, -100px), var(--y, -100px), 0); transition: opacity 0.3s; will-change: transform; }
+.cursor.on { opacity: 1; }
+.cursor .c-in { width: 100%; height: 100%; transition: transform 0.45s var(--outx), opacity 0.3s; }
+.cursor svg { width: 100%; height: 100%; overflow: visible; transform: rotate(var(--a, 0deg)); }
+.cursor circle { fill: none; stroke: rgba(244, 241, 234, 0.42); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 80 20; transition: stroke 0.3s, stroke-dasharray 0.5s var(--outx), stroke-width 0.3s, fill 0.3s; }
+.cursor .lbl { position: absolute; left: 50%; top: 50%; font: 600 9.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #0b0b0c; font-weight: 700; transform: translate(-50%, -50%) scale(0.6); opacity: 0; transition: opacity 0.25s, transform 0.4s var(--outx); white-space: nowrap; }
+.cursor.link .c-in { transform: scale(1.45); }
+.cursor.link circle { stroke: var(--acc); stroke-dasharray: 100 0; stroke-width: 1.2; fill: rgba(255, 90, 54, 0.06); }
+.cursor.big .c-in { transform: scale(1.75); }
+.cursor.big circle { stroke: var(--acc); stroke-dasharray: 100 0; stroke-width: 1; fill: var(--acc); }
+.cursor.big .lbl { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.cursor.text .c-in { transform: scale(0.35); opacity: 0; }
+.cursor.down .c-in { transform: scale(0.8); }
+.cursor.link.down .c-in { transform: scale(1.2); }
+
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
   .hero .wrap { grid-template-columns: 1fr; }

@@ -147,6 +147,43 @@
     requestAnimationFrame(frame);
   }
 
+  /* cursor: an open ring (like the mark) that trails the native cursor.
+     It closes into a target on links, shows a word on big targets, and steps aside over text. */
+  if (FINE && !RM) {
+    const el = document.createElement("div"); el.className = "cursor"; el.setAttribute("aria-hidden", "true");
+    el.innerHTML = '<div class="c-in"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="17" pathLength="100"/></svg></div><span class="lbl"></span>';
+    document.body.appendChild(el);
+    const lbl = $(".lbl", el);
+    let x = -100, y = -100, tx = x, ty = y, a = 0, raf = 0, mode = "";
+    const step = () => {
+      const dx = tx - x, dy = ty - y; x += dx * 0.22; y += dy * 0.22;
+      const sp = Math.hypot(dx, dy);
+      if (sp > 1.5) { let want = Math.atan2(dy, dx) * 180 / Math.PI + 180 - 36; while (want - a > 180) want -= 360; while (want - a < -180) want += 360; a += (want - a) * 0.18; }
+      el.style.setProperty("--x", x.toFixed(1) + "px"); el.style.setProperty("--y", y.toFixed(1) + "px"); el.style.setProperty("--a", a.toFixed(1) + "deg");
+      raf = sp > 0.15 ? requestAnimationFrame(step) : 0;
+    };
+    const TEXT = ".prose, .article header h1, .article .sum, .sel";
+    const set = (m, word = "") => { if (m === mode && lbl.textContent === word) return; el.classList.remove("link", "big", "text"); if (m) el.classList.add(m); mode = m; lbl.textContent = word; };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX; ty = e.clientY; if (!el.classList.contains("on")) { x = tx; y = ty; el.classList.add("on"); }
+      if (!raf) raf = requestAnimationFrame(step);
+    }, { passive: true });
+    addEventListener("pointerover", (e) => {
+      const t = e.target;
+      if (t.closest(".pill-link, .live, button, .icon-btn")) return set("link");
+      const word = t.closest("[data-cursor]");
+      if (word) return set("big", word.dataset.cursor);
+      if (t.closest("a, button, [role=button], summary, label, .me")) return set("link");
+      if (t.closest(TEXT)) return set("text");
+      set("");
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", () => el.classList.remove("on"));
+    addEventListener("pointerdown", () => el.classList.add("down"), { passive: true });
+    addEventListener("pointerup", () => el.classList.remove("down"), { passive: true });
+    addEventListener("blur", () => el.classList.remove("on"));
+  }
+
   /* for the curious */
   console.log("%c hey, I'm teee. %c\nYou opened the console, so you're my kind of person.\nTry typing \"hey\" on the page, dragging the logo, or the Konami code.\nSay hi: https://heyimteee.github.io/#contact", "font: 700 20px Inter, sans-serif; color: #ff5a36", "font: 13px ui-monospace, monospace; color: #b4aea4");
 

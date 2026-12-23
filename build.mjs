@@ -190,7 +190,7 @@ function featuredCard(p, i) {
   const media = p.image
     ? `<img class="shot" src="/${p.image}" alt="${esc(p.title)} screenshot" loading="lazy" decoding="async" width="1400" height="${p.name === "glance" ? 411 : 800}">`
     : p.name === "clark" ? illusClark : p.name === "stage" ? illusStage : "";
-  return `<article class="proj rv">
+  return `<article class="proj rv" data-cursor="${p.homepage ? "visit" : "source"}">
   <div class="media"><div class="art">${cover(p.name, lc(p.language), 800, 520, "#101012")}</div>${media}</div>
   <div class="info">
     <div class="top"><span class="rank">${pad2(p.rank)}</span><span>${esc(p.kind || p.category)}</span></div>
@@ -242,7 +242,7 @@ const home = layout({
         ${cfg.links.map((l) => `<a class="icon-btn" href="${esc(l.href)}" aria-label="${esc(l.label)}" rel="me noopener">${I[l.id]}</a>`).join("")}
       </div>
     </div>
-    <div class="markbox" role="button" tabindex="0" aria-label="Say hey">${bigMark()}<span class="hey" aria-hidden="true">hey!</span></div>
+    <div class="markbox" role="button" tabindex="0" aria-label="Say hey" data-cursor="drag">${bigMark()}<span class="hey" aria-hidden="true">hey!</span></div>
   </div>
 </section>
 
@@ -288,7 +288,7 @@ const home = layout({
         <p class="lede rv">Have a project, a question about something I built, or just want to talk shop? My inbox is open.</p>
         <div class="mail rv">${mailLink("", "email")}<button class="copy" type="button" data-from="#email" aria-label="Copy email address"><span class="lb">Copy</span><span class="ok">Copied</span></button></div>
       </div>
-      <figure class="me rv" tabindex="0">
+      <figure class="me rv" tabindex="0" data-cursor="hi!">
         <svg class="me-rings" viewBox="0 0 120 120" aria-hidden="true">
           ${[[37, 120], [46, 64]].map(([r, g], i) => { const p = (a) => [60 + r * Math.cos(a * Math.PI / 180), 60 + r * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(2)).join(" "); return `<g class="mr" style="--i:${i}"><path d="M${p(g)}A${r} ${r} 0 1 1 ${p(359.9)}" /></g>`; }).join("")}
           <g class="mr mb"><path d="M90 60H113"/></g>
