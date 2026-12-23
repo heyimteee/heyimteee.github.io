@@ -111,6 +111,7 @@ function layout({ title, description, path, body, jsonld, nav = "", ogType = "we
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
 <meta name="theme-color" content="#0b0b0c">
+${cfg.site.googleVerification && path === "/" ? `<meta name="google-site-verification" content="${esc(cfg.site.googleVerification)}">\n` : ""}
 <meta name="author" content="${esc(cfg.profile.name)}">
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(cfg.site.name)}">
