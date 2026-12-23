@@ -3,7 +3,7 @@ title: How much memory does a notch app need?
 summary: I measured four macOS notch apps the same way on the same MacBook. One of them is mine.
 date: 2026-12-23
 tags: [macos, performance, glance]
-draft: true
+draft: false
 ---
 
 A notch app sits in your MacBook's notch all day, so it should cost almost nothing while you are not looking at it. I wanted a number for "almost nothing", so I measured [Glance](https://heyimteee.github.io/glance/), the notch app I build, next to three popular alternatives.
