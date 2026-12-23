@@ -40,6 +40,7 @@ const I = {
   pulse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>',
   rss: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/></svg>',
 };
+const wave = (t) => `<span class="wv" aria-label="${esc(t)}">${[...t].map((c, i) => `<span aria-hidden="true" style="--i:${i}">${esc(c)}</span>`).join("")}</span>`;
 const markSvg = (size = 30, cls = "") => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="8.5"><path d="${mark.rings.join(" ")}" stroke="#f4f1ea"/><path d="${mark.bar}" stroke="#ff5a36"/></g></svg>`;
 const bigMark = () => `<svg viewBox="-6 -6 132 132" role="img" aria-label="The heyimteee mark: three nested open rings with a beam">
   <circle class="orbit" cx="55" cy="60" r="50"/>
@@ -151,9 +152,11 @@ ${body}
 <footer><div class="wrap">
   <a class="brand" href="/">${markSvg(22)}<span>${esc(cfg.site.name)}</span></a>
   <span>© ${NOW.getFullYear()} ${esc(cfg.profile.name)}. Hand-built with HTML, CSS and a little JavaScript. No trackers.</span>
+  <span class="psst" aria-hidden="true">psst, type <kbd>h</kbd><kbd>e</kbd><kbd>y</kbd></span>
   <nav aria-label="Footer"><a href="/writing/">Writing</a><a href="/feed.xml">RSS</a><a href="https://github.com/${esc(cfg.profile.github)}">GitHub</a></nav>
 </div></footer>
-${script ? `<script>${js}</script>` : ""}
+${script ? `<script>const MARK=${JSON.stringify({ rings: mark.rings, bar: mark.bar })};
+${js}</script>` : ""}
 </body>
 </html>
 `;
@@ -230,8 +233,7 @@ const home = layout({
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <a class="kicker fade-in" style="--t:.05s" href="${esc(cfg.profile.now.href)}"><i>${esc(cfg.profile.now.label)}</i><b>${esc(cfg.profile.now.text)}</b>${I.right}</a>
-      <h1><span class="ln"><span style="--d:0">Hey, I'm</span></span><span class="ln"><span style="--d:1" class="serif">teee.</span></span></h1>
+      <h1><span class="ln"><span style="--d:0">Hey, I'm</span></span><span class="ln"><span style="--d:1" class="serif">${wave("teee.")}</span></span></h1>
       <p class="lede fade-in" style="--t:.55s">${esc(cfg.profile.tagline)}</p>
       <div class="actions fade-in" style="--t:.7s">
         <a class="btn solid" href="#work">See my work ${I.down}</a>
@@ -279,10 +281,23 @@ const home = layout({
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <p class="eyebrow rv">Contact</p>
-    <h2 class="rv">Say <span class="serif">hey.</span></h2>
-    <p class="lede rv">Have a project, a question about something I built, or just want to talk shop? My inbox is open.</p>
-    <div class="mail rv">${mailLink("", "email")}<button class="copy" type="button" data-from="#email" aria-label="Copy email address"><span class="lb">Copy</span><span class="ok">Copied</span></button></div>
+    <div class="contact-grid">
+      <div>
+        <p class="eyebrow rv">Contact</p>
+        <h2 class="rv">Say <span class="serif">${wave("hey.")}</span></h2>
+        <p class="lede rv">Have a project, a question about something I built, or just want to talk shop? My inbox is open.</p>
+        <div class="mail rv">${mailLink("", "email")}<button class="copy" type="button" data-from="#email" aria-label="Copy email address"><span class="lb">Copy</span><span class="ok">Copied</span></button></div>
+      </div>
+      <figure class="me rv" tabindex="0">
+        <svg class="me-rings" viewBox="0 0 120 120" aria-hidden="true">
+          ${[[37, 120], [46, 64]].map(([r, g], i) => { const p = (a) => [60 + r * Math.cos(a * Math.PI / 180), 60 + r * Math.sin(a * Math.PI / 180)].map((v) => v.toFixed(2)).join(" "); return `<g class="mr" style="--i:${i}"><path d="M${p(g)}A${r} ${r} 0 1 1 ${p(359.9)}" /></g>`; }).join("")}
+          <g class="mr mb"><path d="M90 60H113"/></g>
+        </svg>
+        <div class="me-photo"><img src="/assets/img/teee.webp" width="760" height="760" alt="${esc(cfg.profile.name)}, laughing mid-conversation" loading="lazy" decoding="async"></div>
+        <span class="hey" aria-hidden="true">that's me!</span>
+        <figcaption class="sr">${esc(cfg.profile.name)}</figcaption>
+      </figure>
+    </div>
     <div class="socials">${cfg.links.map((l, i) => `<a class="social rv" style="--d:${i}" href="${esc(l.href)}" rel="me noopener"><span class="ic">${I[l.id]}</span><span><b>${esc(l.label)}</b><small>${esc(l.handle)}</small></span><span class="arr">${I.arrow}</span></a>`).join("")}</div>
   </div>
 </section>
