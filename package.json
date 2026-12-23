@@ -1,0 +1,11 @@
+{
+  "name": "heyimteee.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node build.mjs",
+    "dev": "BUILD_DRAFTS=1 node build.mjs && python3 -m http.server 8080 -d dist"
+  },
+  "dependencies": { "marked": "15.0.12" }
+}

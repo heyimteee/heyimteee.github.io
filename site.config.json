@@ -1,0 +1,330 @@
+{
+  "site": {
+    "url": "https://heyimteee.github.io",
+    "name": "heyimteee",
+    "title": "teee — software engineer building native apps and developer tools",
+    "description": "Portfolio of teee (@heyimteee), a software engineer crafting native macOS apps, developer tools and web experiences. Projects ranked from flagship to everyday, plus writing.",
+    "locale": "en"
+  },
+  "profile": {
+    "name": "teee",
+    "handle": "heyimteee",
+    "github": "heyimteee",
+    "tagline": "Software engineer crafting native apps, developer tools and web experiences that (usually) behave themselves.",
+    "now": {
+      "label": "Now building",
+      "text": "Glance, a notch app for Mac that idles at 15.9 MB",
+      "href": "https://heyimteee.github.io/glance/"
+    }
+  },
+  "links": [
+    {
+      "id": "x",
+      "label": "X",
+      "href": "https://x.com/heyimteee",
+      "handle": "@heyimteee"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/tristanbasori",
+      "handle": "in/tristanbasori"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/heyimteee",
+      "handle": "heyimteee"
+    }
+  ],
+  "email": "trstnalharrish@gmail.com",
+  "npm": {
+    "ensemble": "@heyimteee/ensemble"
+  },
+  "hide": [
+    "heyimteee",
+    "heyimteee.github.io",
+    "homebrew-tap"
+  ],
+  "pinned": [
+    "glance",
+    "ensemble",
+    "clark",
+    "stage",
+    "capitra",
+    "notin",
+    "snake-os",
+    "devstudent-dashboard",
+    "texlab",
+    "grawl",
+    "adventurenest",
+    "tquiz"
+  ],
+  "featured": 4,
+  "categories": [
+    "Apps",
+    "AI",
+    "Tools",
+    "Systems",
+    "Web",
+    "Mobile",
+    "Data"
+  ],
+  "projects": {
+    "glance": {
+      "title": "Glance",
+      "category": "Apps",
+      "kind": "macOS app",
+      "blurb": "A free, open-source notch app for Mac. Now playing, calendar, a file Shelf and AirDrop in the MacBook notch, at 15.9 MB of memory when idle.",
+      "image": "assets/work/glance.webp",
+      "metric": "15.9 MB at idle, 4–11× less than other notch apps",
+      "stack": [
+        "Rust",
+        "AppKit",
+        "Metal"
+      ],
+      "releases": true
+    },
+    "ensemble": {
+      "title": "Ensemble",
+      "category": "AI",
+      "kind": "OpenCode plugin",
+      "blurb": "Your persistent agent team inside OpenCode: one group chat with named agents, a leader who routes the work, and a pane that shows what every agent is doing.",
+      "image": "assets/work/ensemble.webp",
+      "metricNpm": "ensemble",
+      "stack": [
+        "TypeScript",
+        "TUI",
+        "Agents"
+      ]
+    },
+    "clark": {
+      "title": "Clark",
+      "category": "AI",
+      "kind": "Self-hosted assistant",
+      "blurb": "A personal AI butler for WhatsApp, iMessage and the web, self-hosted on your own hardware and answering only for an approved inner circle.",
+      "metric": "Runs on local models through Ollama",
+      "stack": [
+        "Go",
+        "SQLite",
+        "Ollama"
+      ]
+    },
+    "stage": {
+      "title": "Stage",
+      "category": "Tools",
+      "kind": "macOS testing runtime",
+      "blurb": "A macOS GUI testing runtime that runs apps in disposable sessions instead of taking over your desktop, with declarative tests and an agent-first API.",
+      "metric": "In active development",
+      "stack": [
+        "Rust",
+        "macOS",
+        "MCP"
+      ]
+    },
+    "capitra": {
+      "title": "Capitra",
+      "category": "Web",
+      "kind": "Finance platform",
+      "blurb": "Equity portfolio analytics and simulation for Indonesian stocks: holdings, returns, risk metrics, allocation and what-if simulations."
+    },
+    "notin": {
+      "title": "Notin",
+      "category": "AI",
+      "kind": "AI web app",
+      "blurb": "Turns YouTube videos, PDFs and DOCX files into clean, structured Markdown notes with Gemini, built to stay free for students."
+    },
+    "snake-os": {
+      "title": "snake-os",
+      "category": "Systems",
+      "kind": "Operating system",
+      "blurb": "A tiny 32-bit x86 operating system written from scratch: bootloader, interactive console, and a playable Snake game on bare metal."
+    },
+    "devstudent-dashboard": {
+      "title": "DevStudent Dashboard",
+      "category": "Mobile",
+      "kind": "Android app",
+      "blurb": "A modular Jetpack Compose utility app for CS students: seven features, each its own Gradle module, opened from one dashboard."
+    },
+    "texlab": {
+      "category": "Web",
+      "blurb": "An interactive LaTeX math playground with live KaTeX rendering, built-in syntax docs and PNG or PDF export."
+    },
+    "adventurenest": {
+      "category": "Web",
+      "blurb": "A web portal for finding and booking outdoor activities."
+    },
+    "tquiz": {
+      "category": "Web",
+      "blurb": "A modern interactive quiz app for testing your knowledge."
+    },
+    "grawl": {
+      "category": "Tools",
+      "blurb": "A concurrent web crawler written in Go."
+    },
+    "tiny-x86-bootloader": {
+      "category": "Systems",
+      "blurb": "A minimal x86 bootloader in assembly, the first step toward snake-os."
+    },
+    "dotfiles": {
+      "category": "Tools",
+      "blurb": "Cross-platform dotfiles managed with chezmoi for macOS and Linux."
+    },
+    "sales-performance-intelligence-dashboard": {
+      "title": "Sales Performance Dashboard",
+      "category": "Data",
+      "blurb": "An interactive BI dashboard for sales performance analysis."
+    },
+    "customer-segmentation-analytics": {
+      "title": "Customer Segmentation",
+      "category": "Data",
+      "blurb": "Customer segmentation and behavioural analytics with K-Means clustering."
+    },
+    "desa-wates-survey-processor": {
+      "title": "Desa Wates Survey Processor",
+      "category": "Data",
+      "blurb": "Cleans village survey data, fills gaps from population records and flags anomalies."
+    },
+    "rsi-quiz": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "TravelKu coursework: a Next.js and Prisma app with tests and documentation."
+    },
+    "rsi-blank-canvas": {
+      "category": "Web",
+      "blurb": "A minimal full-stack starter: React, Tailwind, Express and PostgreSQL."
+    },
+    "sea-catering": {
+      "category": "Web",
+      "blurb": "A full-stack web app for a healthy meal delivery service."
+    },
+    "taski": {
+      "category": "Tools",
+      "blurb": "A task manager for the command line, written in Go."
+    },
+    "Ucheck": {
+      "category": "Tools",
+      "blurb": "A URL status checker for the command line, written in Go."
+    },
+    "counterTUI": {
+      "category": "Tools",
+      "blurb": "A tiny counter TUI written in Go."
+    },
+    "phyGo": {
+      "category": "Tools",
+      "coursework": true,
+      "blurb": "A Pythagoras calculator in Go."
+    },
+    "phy-calculator": {
+      "category": "Tools",
+      "coursework": true,
+      "blurb": "A Pythagoras calculator for the command line, in C."
+    },
+    "classaria": {
+      "category": "Apps",
+      "blurb": "A turn-based RPG in Java, built to practise object-oriented design."
+    },
+    "DoIT": {
+      "category": "Apps",
+      "coursework": true,
+      "blurb": "An early to-do app in C++."
+    },
+    "money-mate": {
+      "category": "Web",
+      "blurb": "A personal finance tracker built with PHP, JavaScript and Tailwind CSS."
+    },
+    "money-mate-lowfi": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "A low-fidelity expense tracker for a web programming course."
+    },
+    "redact-web": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "A PHP web programming course assignment."
+    },
+    "credit_gate": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "A Laravel API."
+    },
+    "bloc_test_backend": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "Go backend for a BLoC workshop."
+    },
+    "Book-Company-Mock-Websites": {
+      "title": "Book Company Mock Site",
+      "category": "Web",
+      "coursework": true,
+      "blurb": "A landing page built with plain HTML and CSS."
+    },
+    "portfolio": {
+      "category": "Web",
+      "blurb": "An earlier React portfolio prototype built with Vite."
+    },
+    "tristan-cv": {
+      "title": "CV site",
+      "category": "Web",
+      "blurb": "A responsive static CV site built with Vue 3 and Vite."
+    },
+    "quiz-ges": {
+      "category": "Web",
+      "blurb": "A fun quiz page made for a friend."
+    },
+    "basic_note": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A Flutter note app from the BCC internship."
+    },
+    "basic-shop": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A Flutter shop app from the BCC internship."
+    },
+    "eco-style": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A group Flutter app tackling an SDG problem, from the BCC internship."
+    },
+    "good-navbar": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A small Flutter experiment with google_nav_bar."
+    },
+    "prog-log-reg": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "Jetpack Compose sign-up, login, profile and avatar screens."
+    },
+    "mvvm-tristan": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A hands-on lab on MVVM with Jetpack Compose."
+    },
+    "bcc_bloc_ws": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "A Flutter BLoC workshop project."
+    },
+    "bcc_bloc_ws_kickstart": {
+      "category": "Mobile",
+      "coursework": true,
+      "blurb": "Starter code for a Flutter BLoC workshop."
+    },
+    "homebrew-tap": {
+      "category": "Tools",
+      "blurb": "Homebrew tap for installing Glance."
+    },
+    "git-hands-on": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "Git hands-on practice."
+    },
+    "bagas-first-lesson": {
+      "category": "Web",
+      "coursework": true,
+      "blurb": "A first HTML lesson page."
+    }
+  }
+}
