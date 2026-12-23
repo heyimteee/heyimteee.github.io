@@ -3,7 +3,7 @@
 // See writing/README.md for the syntax. Everything renders to plain HTML at build time; site.js animates it.
 
 const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const KEYS = new Set(["title", "caption", "unit", "legend", "max", "highlight", "loop", "note"]);
+const KEYS = new Set(["title", "caption", "unit", "legend", "max", "highlight", "loop", "note", "frame", "cols"]);
 
 function parse(src) {
   const opt = {}, rows = [];
@@ -43,8 +43,10 @@ ${opt.caption ? `<p class="viz-cap">${inline(opt.caption)}</p>` : ""}
         else { segs.push({ v: num(p), i }); total += num(p); }
       });
       if (shown) totalText = shown;
-      return { label, segs, total, totalText: totalText || fmt(total), badge, detail };
+      return { label, segs, total, totalText, badge, detail };
     });
+    const ints = data.every((d) => d.segs.every((s) => Number.isInteger(s.v)));
+    data.forEach((d) => { d.totalText ||= ints ? String(d.total) : fmt(d.total); });
     const max = num(opt.max) || Math.max(...data.map((d) => d.total));
     const step = niceStep(max), top = Math.ceil(max / step) * step;
     const hi = opt.highlight === "none" ? -1 : opt.highlight ? data.findIndex((d) => d.label === opt.highlight) : 0;
@@ -86,7 +88,15 @@ ${opt.loop ? `<div class="loop" style="--n:${rows.length}"><span>${inline(opt.lo
     return shell("flow", opt, body);
   }
 
-  const kinds = { chart, scale, steps, flow };
+  /* screenshots, one or two side by side. row: image path | alt text | small label. frame: window | paper | none */
+  function screens({ opt, rows }) {
+    const frame = opt.frame || "window";
+    const cols = /^[\d.]+fr( [\d.]+fr)*$/.test(opt.cols || "") ? ` style="--cols:${opt.cols}"` : "";
+    const body = `<div class="shots n${Math.min(rows.length, 2)} f-${esc(frame)}"${cols}>${rows.map(([src, alt = "", label = ""], i) => `<a class="shot-a" href="${esc(src)}" style="--r:${i}" aria-label="Open full size: ${esc(alt)}">${frame === "window" ? '<span class="sbar"><i></i><i></i><i></i></span>' : ""}<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">${label ? `<span class="slabel">${inline(label)}</span>` : ""}</a>`).join("")}</div>`;
+    return shell("screens", opt, body);
+  }
+
+  const kinds = { chart, scale, steps, flow, screens };
   return {
     reset() { n = 0; },
     has: (lang) => Object.hasOwn(kinds, lang),

@@ -80,4 +80,18 @@ line that leads back to the start.
     loop: notch closes: memory released again
     ```
 
+**Screenshots**, one or two side by side. Row: `image path | alt text | small label`.
+`frame:` is `window` (default, adds a title bar), `paper` or `none`. Two images of different
+shapes leave a gap under the shorter one; `cols:` sets the column ratio so their heights
+match: the ratio of the two images' width/height. Each image opens full size when clicked.
+Phones stack them.
+
+    ```screens
+    title: The public verification page
+    frame: window
+    cols: 1.25fr 1fr
+    /assets/writing/vera/verify-valid.webp | Verification page confirming a genuine quotation | genuine
+    /assets/writing/vera/verify-mismatch.webp | Verification page flagging a changed total | total changed
+    ```
+
 Figures animate in as you scroll, and appear without animation when Reduce Motion is on.

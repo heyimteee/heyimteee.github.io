@@ -49,7 +49,6 @@
   ],
   "pinned": [
     "glance",
-    "vera-app",
     "ensemble",
     "clark",
     "stage",
@@ -62,7 +61,7 @@
     "adventurenest",
     "tquiz"
   ],
-  "featured": 5,
+  "featured": 4,
   "categories": [
     "Apps",
     "AI",
@@ -327,23 +326,40 @@
       "category": "Web",
       "coursework": true,
       "blurb": "A first HTML lesson page."
-    },
-    "vera-app": {
-      "title": "Vera",
-      "category": "Apps",
-      "kind": "Business desktop app",
-      "blurb": "A desktop app that runs a company's quotations and purchase orders: PDF quotes with tamper-evident signatures, tax and currency, reconciliation and sales reports, backed by a Go API and Postgres.",
-      "metric": "In production use · 40 releases since March 2026",
-      "stack": [
-        "Go",
-        "React",
-        "Postgres",
-        "Wails"
-      ],
-      "releases": true
     }
   },
   "external": [
     "arcon-external/vera-app"
-  ]
+  ],
+  "production": {
+    "repo": "vera-app",
+    "title": "Vera",
+    "client": "PT Arcon Penta Persada",
+    "kind": "Quotation and purchase-order system",
+    "blurb": "The desktop app PT Arcon Penta Persada's staff use to price and issue quotations, record customer purchase orders against them, and see how each order performed. Every printed quote carries a signature anyone can check by scanning its QR code.",
+    "stats": [
+      [
+        "57",
+        "releases in ten weeks"
+      ],
+      [
+        "3",
+        "apps: desktop, CLI and API"
+      ],
+      [
+        "2",
+        "platforms: macOS and Windows"
+      ]
+    ],
+    "stack": [
+      "Go",
+      "React",
+      "TypeScript",
+      "Postgres",
+      "Wails"
+    ],
+    "image": "assets/work/vera-app.webp",
+    "doc": "assets/work/vera-quote.webp",
+    "caseStudy": "/writing/vera-case-study/"
+  }
 }
